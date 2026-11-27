@@ -6,11 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
 
-
-    <!--     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
-    <link rel="stylesheet" href="styles.css"> -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bentham&family=League+Spartan:wght@100..900&family=Shizuru&family=Sunshiney&display=swap" rel="stylesheet">
 
     <style>
       body {
@@ -18,63 +16,661 @@
         height: 100vh;
         margin: 0;
 
-        background-image: url("https://raw.githubusercontent.com/joannelee1214-pixel/for-bedroom/18212093307256d85a54ae9b6e77d766c7c90375/empty2.png");
+        background-image: url("empty2.png");
         background-size: cover;
         background-position: center;
-                background-repeat: no-repeat;
-        /*         font-family: 'Montserrat', sans-serif; */
+        background-repeat: no-repeat;
       }
 
 
 
+      /* bed */
       .bed {
+        width: 35vw;
+        position: absolute;
+        top: 23vh;
+        left: 48vw;
+        transition: filter 0.7s;
+      }
+
+      .bed:hover {
+        filter: drop-shadow(0 0 10px white);
+      }
+
+      .note {
         display: none;
-        background-color: rgba(40, 41, 31, 0.75);
-        width: 92vw;
-        height: 92vh;
-        position: fixed;
+        background-color: rgba(10, 10, 10, 0.9);
+        width: 98vw;
+        height: 98vh;
+        position: relative;
         top: 50%;
         left: 50%;
         transform: translate(-50%, -50%);
+        z-index: 1;
+        color: rgb(230, 230, 220);
+
+      }
+
+      .note.show {
+        display: block;
       }
 
 
-      .chair {
-        display: none;
-        background-color: rgba(40, 41, 31, 0.75);
-        width: 92vw;
-        height: 92vh;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+      .close-btn {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        width: 22px;
+        height: 22px;
+        line-height: 22px;
+        background: rgba(255, 255, 255, 0.7);
+        color: black;
+        font-size: 16px;
+        font-weight: bold;
+        text-align: center;
+        padding-right: 18px;
+        border: none;
+        cursor: pointer;
+        z-index: 10;
       }
-      
-      
-      
+
+
+      .mickey {
+        position: absolute;
+        top: 190px;
+        left: 30px;
+        width: 350px;
+        rotate: -20deg;
+        animation: float1 15s linear infinite;
+        filter: drop-shadow(2px 2px 2px rgb(190, 190, 180)) drop-shadow(-2px 2px 2px rgb(190, 190, 180)) drop-shadow(2px 2px 2px rgb(190, 190, 180)) drop-shadow(2px -2px 2px rgb(190, 190, 180));
+      }
+
+      .letter {
+        position: absolute;
+        top: 90px;
+        left: 850px;
+        width: 500px;
+        animation: float2 20s linear infinite;
+        filter: drop-shadow(3px 3px 3px rgb(190, 190, 180)) drop-shadow(-3px 3px 3px rgb(190, 190, 180)) drop-shadow(3px 3px 3px rgb(190, 190, 180)) drop-shadow(3px -3px 3px rgb(190, 190, 180));
+      }
+
+      .blanket {
+        position: absolute;
+        top: 350px;
+        left: 350px;
+        width: 400px;
+        animation: float2 15s linear infinite;
+        filter: drop-shadow(3px 3px 3px rgb(190, 190, 180)) drop-shadow(-3px 3px 3px rgb(190, 190, 180)) drop-shadow(3px 3px 3px rgb(190, 190, 180)) drop-shadow(3px -3px 3px rgb(190, 190, 180));
+      }
+
+
+      .bed-note span:nth-child(1) {
+        font-family: "Sunshiney", serif;
+        font-size: 50px;
+        position: absolute;
+        top: 100px;
+        left: 320px;
+        text-shadow: 0 0 4px white;
+      }
+
+      .bed-note span:nth-child(2) {
+        font-family: "Sunshiney", serif;
+        font-size: 70px;
+        position: absolute;
+        top: 70px;
+        left: 540px;
+        text-shadow: 0 0 8px white;
+
+      }
+
+      .bed-note span:nth-child(3) {
+        font-family: "Sunshiney", serif;
+        font-size: 50px;
+        position: absolute;
+        top: 100px;
+        left: 990px;
+        text-shadow: 0 0 4px white;
+      }
+
+      .bed-note span:nth-child(4) {
+        font-family: "Sunshiney", serif;
+        font-size: 80px;
+        position: absolute;
+        top: 230px;
+        left: 450px;
+        z-index: 3;
+        text-shadow: 0 0 6px white;
+      }
+
+      .bed-note span:nth-child(5) {
+        font-family: "Sunshiney", serif;
+        font-size: 80px;
+        position: absolute;
+        top: 300px;
+        left: 630px;
+        z-index: 3;
+        text-shadow: 0 0 6px white;
+      }
+
+
+
+      @keyframes float1 {
+        0% {
+          transform: translate(0, 0);
+        }
+
+        12.5% {
+          transform: translate(20px, 15px);
+        }
+
+        25% {
+          transform: translate(25px, 0);
+        }
+
+        37.5% {
+          transform: translate(20px, -15px);
+        }
+
+        50% {
+          transform: translate(0, 0);
+        }
+
+        62.5% {
+          transform: translate(-20px, 15px);
+        }
+
+        75% {
+          transform: translate(-25px, 0);
+        }
+
+        87.5% {
+          transform: translate(-20px, -15px);
+        }
+
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+
+      @keyframes float2 {
+        0% {
+          transform: translate(0, 0);
+        }
+
+        12.5% {
+          transform: translate(-20px, -15px);
+        }
+
+        25% {
+          transform: translate(-75px, 0);
+        }
+
+        37.5% {
+          transform: translate(-20px, 15px);
+        }
+
+        50% {
+          transform: translate(0, 0);
+        }
+
+        62.5% {
+          transform: translate(20px, -15px);
+        }
+
+        75% {
+          transform: translate(75px, 0);
+        }
+
+        87.5% {
+          transform: translate(20px, 15px);
+        }
+
+        100% {
+          transform: translate(0, 0);
+        }
+      }
+
+      /* chair1 */
+
+      .chair1 {
+        width: 12vw;
+        position: absolute;
+        top: 40vh;
+        left: 13vw;
+        transition: filter 0.7s;
+      }
+
+      .chair1:hover {
+        filter: drop-shadow(0 0 10px white);
+      }
+
+
+      .chair1-note span:nth-child(1) {
+        font-family: "Bentham", serif;
+        font-size: 30px;
+        font-weight: 100;
+        line-height: 1.5;
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 1340px;
+        text-align: justify;
+      }
+
+      .chair1-note span:nth-child(2) {
+        font-family: "Bentham", serif;
+        font-size: 20px;
+        position: absolute;
+        top: 550px;
+        left: 1010px;
+        color: rgba(168, 195, 190);
+      }
+
+
+
+
+      /* window */
+
       .window {
-        display: none;
-        background-color: rgba(40, 41, 31, 0.75);
-        width: 92vw;
-        height: 92vh;
-        position: fixed;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        width: 11vw;
+        position: absolute;
+        top: -3vh;
+        left: 32vw;
+        transition: filter 0.7s;
+      }
+
+      .window:hover {
+        filter: drop-shadow(0 0 10px white) drop-shadow(0 0 10px white);
+      }
+
+      .window-note span:nth-child(1) {
+        font-family: Shizuru;
+        font-size: 40px;
+        position: absolute;
+        top: 335px;
+        left: 860px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+      .window-note span:nth-child(2) {
+        font-family: Shizuru;
+        font-size: 30px;
+        position: absolute;
+        top: 375px;
+        left: 820px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+      .window-note span:nth-child(3) {
+        font-family: Shizuru;
+        font-size: 27px;
+        position: absolute;
+        top: 405px;
+        left: 790px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+      .window-note span:nth-child(4) {
+        font-family: Shizuru;
+        font-size: 24px;
+        position: absolute;
+        top: 422px;
+        left: 773px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+      .window-note span:nth-child(5) {
+        font-family: Shizuru;
+        font-size: 21px;
+        position: absolute;
+        top: 436px;
+        left: 759px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+      .window-note span:nth-child(6) {
+        font-family: Shizuru;
+        font-size: 18px;
+        position: absolute;
+        top: 450px;
+        left: 745px;
+        color: rgba(206, 226, 255);
+        z-index: 2;
+      }
+
+
+      .grassland {
+        position: absolute;
+        width: 1400px;
+        top: 33px;
+        left: 20px;
+        border: 3px dotted rgba(206, 226, 255);
+      }
+
+
+
+      /* chair2 */
+
+      .chair2 {
+        width: 8vw;
+        position: absolute;
+        top: 28vh;
+        left: 40.5vw;
+        transition: filter 0.7s;
+      }
+
+      .chair2:hover {
+        filter: drop-shadow(0 0 10px white);
+      }
+
+
+      .chair2-note span:nth-child(1) {
+        font-family: "Bentham", serif;
+        font-size: 30px;
+        font-weight: 100;
+        line-height: 1.5;
+        position: absolute;
+        top: 50px;
+        left: 50px;
+        width: 1340px;
+        text-align: justify;
+      }
+
+      .chair2-note span:nth-child(2) {
+        font-family: "Bentham", serif;
+        font-size: 20px;
+        position: absolute;
+        top: 400px;
+        left: 970px;
+        color: rgba(211, 195, 148);
+      }
+
+
+
+      /* table */
+      .table {
+        width: 15vw;
+        position: absolute;
+        top: 25vh;
+        left: 26vw;
+        transition: filter 0.7s;
+      }
+
+      .table:hover {
+        filter: drop-shadow(0 0 10px white);
+      }
+
+
+      .pills {
+        position: absolute;
+        top: 0px;
+        left: 940px;
+        width: 500px;
+      }
+
+      .mascara {
+        position: absolute;
+        top: 180px;
+        left: 20px;
+        width: 450px;
+        transform: rotate(-7deg);
+      }
+
+      .chocolate {
+        position: absolute;
+        top: 480px;
+        left: 950px;
+        width: 300px;
+      }
+
+      .table-note span:nth-child(1) {
+        font-family: "Bentham", serif;
+        font-size: 43px;
+        position: absolute;
+        top: 150px;
+        left: 350px;
+        animation: shake 3s ease-in-out infinite;
+      }
+
+      .table-note span:nth-child(2) {
+        font-family: "Bentham", serif;
+        font-size: 40px;
+        display: inline-block;
+        scale: 2 10;
+        position: absolute;
+        top: 330px;
+        left: 550px;
+        animation: updown 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes updown {
+        from {
+          transform: translateY(3px);
+        }
+
+        to {
+          transform: translateY(-5px);
+        }
+      }
+
+
+      .table-note span:nth-child(3) {
+        font-family: "Bentham", serif;
+        font-size: 43px;
+        position: absolute;
+        top: 520px;
+        left: 700px;
+        animation: shake 3s ease-in-out infinite;
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+
+        25% {
+          transform: translateX(-5px);
+        }
+
+        75% {
+          transform: translateX(5px);
+        }
+
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+
+
+
+      /* frame */
+
+      .frame1 {
+        width: 5vw;
+        position: absolute;
+        top: 0vh;
+        left: 62vw;
+        transition: filter 0.7s;
+      }
+
+      .frame1:hover {
+        filter: drop-shadow(0 0 10px white) drop-shadow(0 0 10px white);
+      }
+
+      .frame1-note > :nth-child(1) {
+        font-family: "League Spartan", sans-serif;
+        font-size: 30px;
+        position: absolute;
+        top: 15px;
+        left: 50px;
+        line-height: 1.2;
+      }
+
+      .frame1-note > :nth-child(2) {
+        font-family: "League Spartan", sans-serif;
+        font-size: 20px;
+        position: absolute;
+        top: 105px;
+        left: 680px;
+        color: rgba(209, 171, 170);
+      }
+
+      .frame1-note > :nth-child(3) {
+        font-family: "League Spartan", sans-serif;
+        font-size: 10px;
+        position: absolute;
+        top: 70px;
+        left: 750px;
+        width: 650px;
+        height: 650px;
+        fill: rgba(209, 171, 170);
+        animation: spin 25s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          rotate: 360deg;
+        }
+      }
+
+      .hyukoh {
+        width: 600px;
+        position: absolute;
+        top: 100px;
+        left: 50px;
+      }
+
+
+
+      .frame2 {
+        width: 6vw;
+        position: absolute;
+        top: 0vh;
+        left: 70vw;
+      }
+
+
+      .frame3 {
+        width: 4.5vw;
+        position: absolute;
+        top: 14vh;
+        left: 64vw;
+      }
+
+      .frame4 {
+        width: 8vw;
+        position: absolute;
+        top: 13vh;
+        left: 70vw;
       }
     </style>
 
   </head>
   <body>
 
-    <div class="bed">
+    <div class="note bed-note">
+      <span>There are</span>
+      <span><em>limitless dreams</em></span>
+      <span>here .</span>
+      <span>Only</span>
+      <span>here .</span>
+      <button class="close-btn">✖</button>
+      <img class="mickey" src="mickey.png" alt="mickey">
+      <img class="letter" src="letter.png" alt="letter">
+      <img class="blanket" src="blanket.png" alt="blanket">
     </div>
 
-    <div class="chair">
+    <div class="note chair1-note">
+      <span>Hans thought about nothing but Heilner for the rest of the afternoon. What an odd fellow! Hans’ worries and desires simply did not exist for him. He had thoughts and words of his own, he lived a richer and freer life, suffered strange ailments and seemed to despise everything around him. He understood the beauty of the ancient columns and walls. And he practiced the mysterious and unusual art of mirroring his soul in verse and of constructing a semblance of life for himself out of his imagination. He was quick and untamable and had more fun in a day than Hans in an entire year. He was melancholy and seemed to relish his own sadness like an unusual condition, alien and delicious. ...<br> </span>
+      <span>From <em>Beneath the Wheel</em> by Hermann Hesse</span>
+      <button class="close-btn">✖</button>
     </div>
 
-    <div class="window">
+    <div class="note chair2-note">
+      <span>Ach, life made sense only if one achieved both, only if it was not split by this brittle alternative! To create, without sacrificing one’s senses for it. To live, without renouncing the nobility of creating. Was that impossible? ... <br><br>All existence seemed to be based on duality, on contrast. ...</span>
+      <span>From <em>Narcissus and Goldmund</em> by Hermann Hesse</span>
+      <button class="close-btn">✖</button>
     </div>
+
+    <div class="note table-note">
+      <span>Everyone needs</span>
+      <span>crutches</span>
+      <span>sometimes</span>
+      <button class="close-btn">✖</button>
+      <img class="pills" src="pills.png" alt="pills">
+      <img class="mascara" src="mascara.png" alt="mascara">
+      <img class="chocolate" src="chocolate.png" alt="chocolate">
+    </div>
+
+    <div class="note window-note">
+      <span><b>You</b></span>
+      <span><b>are</b></span>
+      <span><b>h</b></span>
+      <span><b>e</b></span>
+      <span><b>r</b></span>
+      <span><b>e</b></span>
+      <img class="grassland" src="grassland.png" alt="grassland">
+      <button class="close-btn">✖</button>
+    </div>
+
+    <div class="note frame1-note">
+      <span>An album you never get tired of ?
+        <br>
+        Mine is this .</span>
+
+      <span><em>23</em> by HYUKOH</span>
+
+      <svg viewBox="-130 -130 260 260">
+        <path id="circle-path" fill="none" d="
+    M -100 0
+    A 100 100 0 1 1 100 0
+    A 100 100 0 1 1 -100 0
+  " />
+        <text>
+          <textPath href="#circle-path" textLength="625">
+            1. Burning youth / 2. Tokyo Inn / 3. Leather Jacket / 4. TOMBOY / 5. 2002WorldCup / 6. Jesus lived in a motel room / 7. Wanli万里 / 8. Die alone / 9. Reserved seat / 10. Simon / 11. Paul / 12. Surf boy /
+          </textPath>
+        </text>
+      </svg>
+
+
+      <button class="close-btn">✖</button>
+      <img class="hyukoh" src="23.png" alt="23">
+    </div>
+
+    <img class="bed clickable" src="bed.png" data-note="bed-note" alt="bed">
+    <img class="chair1 clickable" src="chair1.png" data-note="chair1-note" alt="chair">
+    <img class="chair2 clickable" src="chair2.png" data-note="chair2-note" alt="chair">
+    <img class="table clickable" src="table.png" data-note="table-note" alt="table">
+    <img class="window clickable" src="window.png" data-note="window-note" alt="window">
+    <img class="frame1 clickable" src="frame1.png" data-note="frame1-note" alt="frame">
+    <img class="frame2" src="frame2.png" alt="frame">
+    <img class="frame3" src="frame3.png" alt="frame">
+    <img class="frame4" src="frame4.png" alt="frame">
+
+
+    <script>
+      document.querySelectorAll('.clickable').forEach(img => {
+        img.addEventListener('click', () => {
+          const note = document.querySelector('.' + img.dataset.note);
+          note.classList.toggle('show');
+        });
+      });
+
+
+      document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.closest('.note').classList.remove('show');
+        });
+      });
+    </script>
 
   </body>
 </html>
